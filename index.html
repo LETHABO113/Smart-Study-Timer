@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <h1>Smart Study Timer</h1>
+        <p>Pomodoro sessions, streaks, stats, and motivation.</p>
+      </div>
+      <div class="header-panel">
+        <button id="theme-toggle-btn" class="btn theme-toggle" type="button">Dark Mode</button>
+        <div class="quote-box" id="quote-box">
+          <p id="quote-text">Loading motivational quote...</p>
+          <span id="quote-author"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="timer-card">
+        <div class="timer-display">
+          <div class="flip-group">
+            <div class="flip-card" data-target="timer-minutes-tens">
+              <div class="card-face top"><span class="static-top" id="timer-minutes-tens">2</span></div>
+              <div class="card-face bottom"><span class="static-bottom" id="timer-minutes-tens-bottom">2</span></div>
+              <div class="flip-overlay top"><span class="flip-top">2</span></div>
+              <div class="flip-overlay bottom"><span class="flip-bottom">2</span></div>
+            </div>
+            <div class="flip-card" data-target="timer-minutes-ones">
+              <div class="card-face top"><span class="static-top" id="timer-minutes-ones">5</span></div>
+              <div class="card-face bottom"><span class="static-bottom" id="timer-minutes-ones-bottom">5</span></div>
+              <div class="flip-overlay top"><span class="flip-top">5</span></div>
+              <div class="flip-overlay bottom"><span class="flip-bottom">5</span></div>
+            </div>
+          </div>
+          <div class="colon">:</div>
+          <div class="flip-group">
+            <div class="flip-card" data-target="timer-seconds-tens">
+              <div class="card-face top"><span class="static-top" id="timer-seconds-tens">0</span></div>
+              <div class="card-face bottom"><span class="static-bottom" id="timer-seconds-tens-bottom">0</span></div>
+              <div class="flip-overlay top"><span class="flip-top">0</span></div>
+              <div class="flip-overlay bottom"><span class="flip-bottom">0</span></div>
+            </div>
+            <div class="flip-card" data-target="timer-seconds-ones">
+              <div class="card-face top"><span class="static-top" id="timer-seconds-ones">0</span></div>
+              <div class="card-face bottom"><span class="static-bottom" id="timer-seconds-ones-bottom">0</span></div>
+              <div class="flip-overlay top"><span class="flip-top">0</span></div>
+              <div class="flip-overlay bottom"><span class="flip-bottom">0</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button id="start-pause-btn" class="btn primary">Start</button>
+          <button id="reset-btn" class="btn secondary">Reset</button>
+        </div>
+        <div class="presets">
+          <button class="btn preset" data-minutes="25">Pomodoro</button>
+          <button class="btn preset" data-minutes="5">Short Break</button>
+          <button class="btn preset" data-minutes="15">Long Break</button>
+        </div>
+        <form class="custom-time" id="custom-time-form">
+          <label for="custom-minutes">Set your own study time</label>
+          <div class="custom-time-row">
+            <input id="custom-minutes" type="number" min="1" max="99" value="25" />
+            <span>minutes</span>
+            <button class="btn secondary" type="submit">Set Time</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="stats-card">
+        <h2>Study Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value" id="sessions-completed">0</span>
+            <span>Sessions Completed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="minutes-studied">0</span>
+            <span>Minutes Studied</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="current-streak">0</span>
+            <span>Current Streak</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="best-streak">0</span>
+            <span>Best Streak</span>
+          </div>
+        </div>
+        <button id="clear-stats-btn" class="btn danger">Clear Stats</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
